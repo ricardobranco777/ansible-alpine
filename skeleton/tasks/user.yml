@@ -11,7 +11,7 @@
 - name: Add user to needed groups
   user:
     name: "{{ target_user }}"
-    groups: wheel,plugdev
+    groups: plugdev
     append: yes
     shell: /bin/bash
 

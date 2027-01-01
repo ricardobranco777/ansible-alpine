@@ -1,0 +1,15 @@
+---
+- name: Create sudo system group
+  group:
+    name: sudo
+    system: yes
+    state: present
+
+- name: Allow members of the sudo group to run any command
+  copy:
+    content: |
+      %sudo ALL=(ALL:ALL) ALL
+    dest: /etc/sudoers.d/sudo
+    owner: root
+    group: root
+    mode: 0440
